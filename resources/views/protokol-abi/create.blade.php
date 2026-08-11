@@ -79,9 +79,9 @@
                     <div class="flex flex-wrap items-end gap-3">
                         <div class="flex-1 min-w-24">
                             <label class="block text-xs font-medium text-gray-600 mb-1">Sistolik *</label>
-                            <input type="number" name="{{ $loc['key'] }}_sistolik" value="{{ old($loc['key'].'_sistolik') }}"
+                            <input type="number" name="{{ $loc['key'] }}_sistolik" id="{{ $loc['key'] }}_sistolik" value="{{ old($loc['key'].'_sistolik') }}"
                                    min="1" max="300" required
-                                   class="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
+                                   class="td-sistolik w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
                                    placeholder="122">
                         </div>
                         <span class="text-gray-400 font-bold pb-2">/</span>
@@ -106,10 +106,10 @@
 
             <div class="mb-5">
                 <label class="block text-sm font-medium text-gray-700 mb-1">Highest Systolic Brachial Pressure (mmHg) <span class="text-red-500">*</span></label>
-                <input type="number" name="highest_brachial_sistolik" value="{{ old('highest_brachial_sistolik') }}"
-                       min="1" max="300" required
-                       class="w-full max-w-xs border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
-                       placeholder="122">
+                <input type="number" name="highest_brachial_sistolik" id="highest_brachial_sistolik" value="{{ old('highest_brachial_sistolik') }}"
+                       min="1" max="300" required readonly
+                       class="w-full max-w-xs border border-gray-300 rounded-lg px-3 py-2 text-sm bg-gray-100 cursor-not-allowed focus:outline-none"
+                       placeholder="Otomatis dari tekanan darah lengan">
             </div>
 
             <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
@@ -120,17 +120,17 @@
                         <div class="flex-1 min-w-20">
                             <label class="block text-xs font-medium text-gray-600 mb-1">Pembilang *</label>
                             <input type="number" name="abi_left_pembilang" id="abi_left_pembilang"
-                                   value="{{ old('abi_left_pembilang') }}" min="1" max="300" required
-                                   class="abi-calc w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-purple-500"
-                                   placeholder="98">
+                                   value="{{ old('abi_left_pembilang') }}" min="1" max="300" required readonly
+                                   class="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm bg-gray-100 cursor-not-allowed focus:outline-none"
+                                   placeholder="Otomatis">
                         </div>
                         <span class="text-gray-500 font-bold pb-2">/</span>
                         <div class="flex-1 min-w-20">
                             <label class="block text-xs font-medium text-gray-600 mb-1">Penyebut *</label>
                             <input type="number" name="abi_left_penyebut" id="abi_left_penyebut"
-                                   value="{{ old('abi_left_penyebut') }}" min="1" max="300" required
-                                   class="abi-calc w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-purple-500"
-                                   placeholder="122">
+                                   value="{{ old('abi_left_penyebut') }}" min="1" max="300" required readonly
+                                   class="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm bg-gray-100 cursor-not-allowed focus:outline-none"
+                                   placeholder="Otomatis">
                         </div>
                     </div>
                     <div class="text-sm text-purple-700 bg-white rounded-lg px-3 py-2 border border-purple-100">
@@ -145,17 +145,17 @@
                         <div class="flex-1 min-w-20">
                             <label class="block text-xs font-medium text-gray-600 mb-1">Pembilang *</label>
                             <input type="number" name="abi_right_pembilang" id="abi_right_pembilang"
-                                   value="{{ old('abi_right_pembilang') }}" min="1" max="300" required
-                                   class="abi-calc w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500"
-                                   placeholder="127">
+                                   value="{{ old('abi_right_pembilang') }}" min="1" max="300" required readonly
+                                   class="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm bg-gray-100 cursor-not-allowed focus:outline-none"
+                                   placeholder="Otomatis">
                         </div>
                         <span class="text-gray-500 font-bold pb-2">/</span>
                         <div class="flex-1 min-w-20">
                             <label class="block text-xs font-medium text-gray-600 mb-1">Penyebut *</label>
                             <input type="number" name="abi_right_penyebut" id="abi_right_penyebut"
-                                   value="{{ old('abi_right_penyebut') }}" min="1" max="300" required
-                                   class="abi-calc w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500"
-                                   placeholder="122">
+                                   value="{{ old('abi_right_penyebut') }}" min="1" max="300" required readonly
+                                   class="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm bg-gray-100 cursor-not-allowed focus:outline-none"
+                                   placeholder="Otomatis">
                         </div>
                     </div>
                     <div class="text-sm text-indigo-700 bg-white rounded-lg px-3 py-2 border border-indigo-100">
@@ -181,26 +181,37 @@
 
 @push('scripts')
 <script>
-function hitungAbi(pembilangId, penyebutId, previewId) {
-    const p = parseFloat(document.getElementById(pembilangId).value);
-    const d = parseFloat(document.getElementById(penyebutId).value);
-    const el = document.getElementById(previewId);
-    if (p > 0 && d > 0) {
-        el.textContent = (p / d).toFixed(2);
-    } else {
-        el.textContent = '-';
-    }
+function hitungSemuaAbi() {
+    // Ambil sistolik lengan
+    const rightArmSis = parseFloat(document.getElementById('right_arm_sistolik')?.value) || 0;
+    const leftArmSis = parseFloat(document.getElementById('left_arm_sistolik')?.value) || 0;
+
+    // Highest Brachial Pressure = max sistolik kedua lengan
+    const highestBrachial = Math.max(rightArmSis, leftArmSis);
+    document.getElementById('highest_brachial_sistolik').value = highestBrachial > 0 ? highestBrachial : '';
+
+    // Ambil sistolik ankle
+    const leftAnkleSis = parseFloat(document.getElementById('left_ankle_sistolik')?.value) || 0;
+    const rightAnkleSis = parseFloat(document.getElementById('right_ankle_sistolik')?.value) || 0;
+
+    // ABI Left = left_ankle_sistolik / highest_brachial
+    document.getElementById('abi_left_pembilang').value = leftAnkleSis > 0 ? leftAnkleSis : '';
+    document.getElementById('abi_left_penyebut').value = highestBrachial > 0 ? highestBrachial : '';
+    const abiLeftEl = document.getElementById('abi_left_hasil_preview');
+    abiLeftEl.textContent = (leftAnkleSis > 0 && highestBrachial > 0) ? (leftAnkleSis / highestBrachial).toFixed(2) : '-';
+
+    // ABI Right = right_ankle_sistolik / highest_brachial
+    document.getElementById('abi_right_pembilang').value = rightAnkleSis > 0 ? rightAnkleSis : '';
+    document.getElementById('abi_right_penyebut').value = highestBrachial > 0 ? highestBrachial : '';
+    const abiRightEl = document.getElementById('abi_right_hasil_preview');
+    abiRightEl.textContent = (rightAnkleSis > 0 && highestBrachial > 0) ? (rightAnkleSis / highestBrachial).toFixed(2) : '-';
 }
 
-function updateAllAbi() {
-    hitungAbi('abi_left_pembilang', 'abi_left_penyebut', 'abi_left_hasil_preview');
-    hitungAbi('abi_right_pembilang', 'abi_right_penyebut', 'abi_right_hasil_preview');
-}
-
-document.querySelectorAll('.abi-calc').forEach(el => {
-    el.addEventListener('input', updateAllAbi);
+// Listen pada semua input sistolik tekanan darah
+document.querySelectorAll('.td-sistolik').forEach(el => {
+    el.addEventListener('input', hitungSemuaAbi);
 });
 
-updateAllAbi();
+hitungSemuaAbi();
 </script>
 @endpush
